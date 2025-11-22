@@ -1,0 +1,120 @@
+<div class="create-user-container">
+  <h2>Add User</h2>
+
+  <div class="form-container">
+    <form
+      [formGroup]="userForm"
+      (ngSubmit)="onSubmit()"
+    >
+      <div class="form-sections">
+        <div class="form-section">
+          <h3>User Information</h3>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Lastname / Firstname</label>
+              <div class="name-fields">
+                <!-- Контейнер для фамилии с ошибкой -->
+                <div class="field-container">
+                  <input formControlName="lastName" name="lastname" placeholder="Lastname" required>
+                  @if (!userForm.controls.lastName.valid && userForm.controls.lastName.touched) {
+                    <small class="error">This field is required to fill in</small>
+                  }
+                </div>
+                <div class="field-container">
+                  <input formControlName="firstName" name="firstname" placeholder="Firstname" required>
+                  @if (!userForm.controls.firstName.valid && userForm.controls.firstName.touched) {
+                    <small class="error">This field is required to fill in</small>
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>E-Mail</label>
+              <input formControlName="email" type="email" name="mail" placeholder="E-Mail"
+                     autocomplete="new-email" required>
+              @if (!userForm.controls.email.valid && userForm.controls.email.touched) {
+                <small class="error">This field is required to fill in</small>
+              }
+            </div>
+          </div>
+
+          <div class="form-row">
+            <mat-form-field class="full-width">
+              <mat-label>Roles</mat-label>
+              <mat-select formControlName="roleNames" multiple>
+                <mat-select-trigger>
+                  {{userForm.controls.roleNames.value?.[0] || ''}}
+                  @if ((userForm.controls.roleNames.value?.length || 0) > 1) {
+                    <span class="additional-selection">
+                (+{{(userForm.controls.roleNames.value?.length || 0) - 1}}
+                      {{userForm.controls.roleNames.value?.length === 2 ? 'other' : 'others'}})
+              </span>
+                  }
+                </mat-select-trigger>
+                @for (role of availableRoles; track role) {
+                  <mat-option [value]="role">{{role}}</mat-option>
+                }
+              </mat-select>
+              @if (userForm.controls.roleNames.hasError('required')) {
+                <mat-error>At least one role is required</mat-error>
+              }
+            </mat-form-field>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Status</label>
+              <label class="switch">
+                <input type="checkbox" formControlName="status" name="status">
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>Password</h3>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Password</label>
+              <input type="password" formControlName="password" placeholder="Password"
+                     autocomplete="new-password" name="password" required>
+              @if (!userForm.controls.password.valid && userForm.controls.password.touched) {
+                <small class="error">This field is required to fill in</small>
+              }
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Password repetition</label>
+              <input type="password" formControlName="passwordRepeat" placeholder="Password repetition"
+                     autocomplete="new-password" name="passwordRepeat" required>
+              @if (!userForm.controls.passwordRepeat.valid && userForm.controls.passwordRepeat.touched) {
+                <small class="error">This field is required to fill in</small>
+              }
+            </div>
+          </div>
+
+          @if(userForm.errors?.['PasswordDoNotMatch']){
+            <div class="form-row">
+              <small class="error global-error">Passwords don't match</small>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="save-button">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+<router-outlet></router-outlet>

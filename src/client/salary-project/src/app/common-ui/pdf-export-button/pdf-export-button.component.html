@@ -1,0 +1,7 @@
+<button
+  class="download-button"
+  (click)="generatePDF()"
+  [disabled]="isLoading">
+  {{ isLoading ? 'Generation...' : 'Export to PDF' }}
+</button>
+

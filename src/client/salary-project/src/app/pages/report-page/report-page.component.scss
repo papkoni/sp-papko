@@ -1,0 +1,10 @@
+.report-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.report {
+  display: inline-block;
+}

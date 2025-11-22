@@ -1,0 +1,154 @@
+$color-primary: #007bff;
+$color-secondary: #4CAF50;
+$color-dark-bg: #333;
+$color-light-bg: #f0f0f0;
+$color-medium-gray: #999;
+$color-border: #ccc;
+$color-text-light: #fff;
+$border-radius-base: 4px;
+$padding-base: 10px;
+$font-family-base: sans-serif;
+
+%button-base {
+  color: $color-text-light;
+  padding: $padding-base ($padding-base * 2);
+  border: none;
+  border-radius: $border-radius-base;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: $font-family-base;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+
+  &:disabled {
+    background-color: $color-medium-gray;
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+}
+
+.salary-overview-container {
+  width: 100%;
+  margin: 20px auto;
+  font-family: $font-family-base;
+}
+
+.salary-overview-header {
+  background-color: $color-dark-bg;
+  color: $color-text-light;
+  padding: $padding-base;
+  margin-bottom: $padding-base;
+  text-align: left;
+}
+
+.candidate-info-container {
+  background-color: $color-light-bg;
+  padding: $padding-base;
+  border: 1px solid $color-border;
+}
+
+.candidate-info-header {
+  background-color: $color-medium-gray;
+  color: $color-text-light;
+  padding: 5px;
+  margin-bottom: $padding-base;
+  text-align: left;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $padding-base;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: $padding-base;
+
+  label {
+    margin-bottom: 10px;
+    font-weight: bold;
+  }
+
+  .form-control {
+    width: 100%;
+    padding: 4px;
+    border: 1px solid $color-border;
+    border-radius: $border-radius-base;
+    box-sizing: border-box;
+  }
+}
+
+.datepicker-field {
+  display: block;
+
+  ::ng-deep .mat-mdc-form-field {
+    width: 100%;
+
+    .mat-mdc-text-field-wrapper {
+      border: 1px solid $color-border;
+      border-radius: $border-radius-base;
+      background: #fff;
+      padding: 0 8px;
+    }
+
+    .mat-mdc-form-field-flex {
+      align-items: center;
+    }
+
+    .mat-mdc-input-element {
+      padding: 8px 0;
+    }
+  }
+}
+
+.salary-info {
+  grid-column: 1 / -1;
+  margin-top: 20px;
+
+  .salary-range {
+    font-size: 1.2em;
+    min-height: 1.2em;
+
+    span {
+      font-weight: bold;
+    }
+  }
+}
+
+.form-actions {
+  grid-column: 1 / -1;
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+  gap: $padding-base;
+
+  .calculate-button {
+    @extend %button-base;
+    background-color: $color-primary;
+
+    &:hover:not(:disabled) {
+      background-color: darken($color-primary, 10%);
+    }
+  }
+
+  .report-button {
+    @extend %button-base;
+    background-color: $color-secondary;
+
+    &:hover:not(:disabled) {
+      background-color: darken($color-secondary, 10%);
+    }
+  }
+}
+
+.full-width-field {
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+

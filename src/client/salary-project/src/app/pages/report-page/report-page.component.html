@@ -1,0 +1,14 @@
+@if (reportSalaryRequest; as reportData) {
+  <div class="report-container">
+    <div #reportToPrint class="report">
+      <app-employee-report [reportData]="reportData"></app-employee-report>
+    </div>
+
+    <app-pdf-export-button
+      [reportData]="reportData"
+      [targetElement]="reportToPrint">
+    </app-pdf-export-button>
+  </div>
+} @else {
+  <p>Loading report data...</p>
+}

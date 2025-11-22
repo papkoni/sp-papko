@@ -1,0 +1,13 @@
+.layout {
+  display: flex;
+}
+
+app-sidebar {
+  flex: 0 0 60px;
+}
+
+.content {
+  flex: 1;
+  padding: 16px;
+  background: #f9fafb;
+}

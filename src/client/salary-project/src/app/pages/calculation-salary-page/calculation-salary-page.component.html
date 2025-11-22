@@ -1,0 +1,123 @@
+<div class="salary-overview-container">
+  <div class="salary-overview-header">Salary overview</div>
+
+  <div class="candidate-info-container">
+    <div class="candidate-info-header">Candidate Information</div>
+
+    <form [formGroup]="salaryForm">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="firstName">Firstname</label>
+          <input type="text" id="firstName" formControlName="firstName" class="form-control" required>
+          @if (!salaryForm.controls.firstName.valid && salaryForm.controls.firstName.touched) {
+            <small style="color: red">This field is required to fill in</small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="lastName">LastName</label>
+          <input type="text" id="lastName" formControlName="lastName" class="form-control" required>
+          @if (!salaryForm.controls.lastName.valid && salaryForm.controls.lastName.touched) {
+            <small style="color: red">This field is required to fill in</small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="employeeNumber">Employee Number</label>
+          <input type="text" id="employeeNumber" formControlName="employeeNumber" class="form-control">
+          @if (!salaryForm.controls.employeeNumber.valid && salaryForm.controls.employeeNumber.touched) {
+            <small style="color: red">This field is required to fill in</small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="job_function">Function</label>
+          <select id="job_function" formControlName="job_function" class="form-control">
+            <option value="Developer">Developer</option>
+            <option value="CTO">CTO</option>
+            <option value="Project Manager">Project Manager</option>
+            <option value="Team lead">Team lead</option>
+
+          </select>
+          @if (!salaryForm.controls.job_function.valid && salaryForm.controls.job_function.touched) {
+            <small style="color: red">This field is required to fill in</small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="experience">Experience (Years)</label>
+          <input
+            type="number"
+            id="experience"
+            formControlName="experience"
+            class="form-control"
+            min="0"
+            step="1"
+            placeholder="Enter years of experience"
+          />
+          @if (!salaryForm.controls.experience.valid && salaryForm.controls.experience.touched) {
+            <small style="color: red">This field is required to fill in</small>
+          }
+        </div>
+
+        <!-- Region -->
+        <div class="form-group">
+          <label for="region">Region</label>
+          <select id="region" formControlName="region" class="form-control">
+            <option value="Boston">Boston</option>
+            <option value="New York">New York</option>
+            <option value="Denver">Denver</option>
+            <option value="Los Angeles">Los Angeles</option>
+
+          </select>
+          @if (!salaryForm.controls.region.valid && salaryForm.controls.region.touched) {
+            <small style="color: red">This field is required to fill in</small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="dateOfBirth">Date of Birth</label>
+          <mat-form-field class="full-width">
+            <mat-label>Date of Birth</mat-label>
+            <input [max]="maxDate" matInput [matDatepicker]="dobPicker" formControlName="dateOfBirth">
+            <mat-datepicker-toggle matSuffix [for]="dobPicker"></mat-datepicker-toggle>
+            <mat-datepicker #dobPicker></mat-datepicker>
+          </mat-form-field>
+          @if (!salaryForm.controls.dateOfBirth.valid && salaryForm.controls.dateOfBirth.touched) {
+            <small style="color: red">This field is required to fill in</small>
+          }
+        </div>
+
+        <div class="salary-info">
+          <label>Salary</label>
+          <div class="salary-range">
+            <span class="salary-value">
+      {{ salaryForm.controls.minSalary.value ? '$' + salaryForm.controls.minSalary.value : '' }}
+            </span>
+            –
+            <span class="salary-value" >
+      {{ salaryForm.controls.maxSalary.value ? '$' + salaryForm.controls.maxSalary.value : '' }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button
+          type="button"
+          class="calculate-button"
+          [disabled]="!(salaryForm.controls.job_function.valid && salaryForm.controls.region.valid && salaryForm.controls.experience.valid)"
+          (click)="onCalculateSalary()">
+          Calculate Salary
+        </button>
+        <button
+          type="button"
+          class="report-button"
+          (click)="onGenerateReport()"
+        >
+          Report
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

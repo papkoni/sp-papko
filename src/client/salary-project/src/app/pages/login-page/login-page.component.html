@@ -1,0 +1,67 @@
+<div class="login-wrapper">
+  <form
+    class="login-f"
+    [formGroup]="form"
+    (ngSubmit)="onSubmit()"
+  >
+    <h1 class="h1 mb60">
+      @switch (formState) {
+        @case ('login') { <span>Login</span> }
+        @case ('forgotPassword') { <span>Reset Password</span> }
+        @case ('enterCode') { <span>Enter Code</span> }
+      }
+    </h1>
+
+    <div>
+      @if (formState !== 'enterCode') {
+        <div class="label mb16">
+          <label class="tt-control-label">e-mail</label>
+          <input
+            formControlName="email"
+            class="tt-input" type="text" placeholder="Enter e-mail">
+        </div>
+      }
+
+      @if (formState === 'login') {
+        <div class="label mb32">
+          <label class="tt-control-label">password</label>
+          <input
+            formControlName="password"
+            class="tt-input" type="password" placeholder="Enter password">
+        </div>
+      }
+
+      @if (formState === 'enterCode') {
+        <div class="label mb32">
+          <label class="tt-control-label">verification code</label>
+          <input
+            formControlName="code"
+            class="tt-input" type="text" placeholder="Enter code from e-mail">
+        </div>
+      }
+    </div>
+
+    <button class="btn btn-shadow" type="submit" [disabled]="form.invalid">
+      @switch (formState) {
+        @case ('login') { <span>Sign In</span> }
+        @case ('forgotPassword') { <span>Send Reset Link</span> }
+        @case ('enterCode') { <span>Verify Code</span> }
+      }
+    </button>
+
+    <div class="mt16" style="text-align: center;">
+      @if (formState === 'login') {
+        <a (click)="changeState('forgotPassword')" style="cursor: pointer;">
+          Forgot Password?
+        </a>
+      } @else {
+        <a (click)="changeState('login')" style="cursor: pointer;">
+          Back to Login
+        </a>
+      }
+    </div>
+
+  </form>
+</div>
+
+<router-outlet></router-outlet>

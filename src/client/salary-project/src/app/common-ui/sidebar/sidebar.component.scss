@@ -1,0 +1,44 @@
+.sidebar {
+  width: 60px;
+  min-height: 100vh;
+  background: #0f172a;
+  padding: 12px;
+
+  .sidebar-nav {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .sidebar-link {
+    background: transparent;
+    border: none;
+    color: #e6eef8;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 8px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    &.active-link {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+    }
+
+    svg {
+      display: block;
+    }
+  }
+}

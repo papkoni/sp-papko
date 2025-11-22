@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SalaryProlect.Presentation", "SalaryProlect.Presentation\SalaryProlect.Presentation.csproj", "{00D112D3-FEDC-4DA3-B307-CCE76E461419}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SalaryProlect.Application", "SalaryProlect.Application\SalaryProlect.Application.csproj", "{1A8A9B20-4A14-4275-ACAB-9342E68EC701}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SalaryProlect.Persistence", "SalaryProlect.Persistence\SalaryProlect.Persistence.csproj", "{A7986C06-9E01-4B34-9B56-9B20997AD5FD}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{00D112D3-FEDC-4DA3-B307-CCE76E461419}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00D112D3-FEDC-4DA3-B307-CCE76E461419}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00D112D3-FEDC-4DA3-B307-CCE76E461419}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00D112D3-FEDC-4DA3-B307-CCE76E461419}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1A8A9B20-4A14-4275-ACAB-9342E68EC701}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1A8A9B20-4A14-4275-ACAB-9342E68EC701}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1A8A9B20-4A14-4275-ACAB-9342E68EC701}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1A8A9B20-4A14-4275-ACAB-9342E68EC701}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A7986C06-9E01-4B34-9B56-9B20997AD5FD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A7986C06-9E01-4B34-9B56-9B20997AD5FD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A7986C06-9E01-4B34-9B56-9B20997AD5FD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A7986C06-9E01-4B34-9B56-9B20997AD5FD}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

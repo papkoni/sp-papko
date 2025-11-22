@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Report</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .report {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        .field {
+            margin-bottom: 10px;
+        }
+        .field-label {
+            font-weight: bold;
+            display: inline-block;
+            width: 120px;
+        }
+    </style>
+</head>
+<body>
+<h1>Employee Report</h1>
+<div class="report">
+    <div class="field">
+        <span class="field-label">Last Name:</span>
+        <span>{{LastName}}</span>
+    </div>
+    <div class="field">
+        <span class="field-label">First Name:</span>
+        <span>{{FirstName}}</span>
+    </div>
+    <div class="field">
+        <span class="field-label">Birth Date:</span>
+        <span>{{BirthDate}}</span>
+    </div>
+    <div class="field">
+        <span class="field-label">Employee Number:</span>
+        <span>{{EmployeeNumber}}</span>
+    </div>
+    <div class="field">
+        <span class="field-label">Function:</span>
+        <span>{{Function}}</span>
+    </div>
+    <div class="field">
+        <span class="field-label">Experience:</span>
+        <span>{{Experience}}</span>
+    </div>
+    <div class="field">
+        <span class="field-label">Region:</span>
+        <span>{{Region}}</span>
+    </div>
+    <div class="field">
+        <span class="field-label">Salary:</span>
+        <span>{{MinSalary}} - {{MaxSalary}}</span>
+    </div>
+</div>
+</body>
+</html>
+
